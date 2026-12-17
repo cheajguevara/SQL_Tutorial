@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Server LocalDB &amp; T-SQL Tutorial — Ajay Dash</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-note { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .name { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.04em; margin: 0; }
+    .emojis { font-size: 1.25rem; margin: 0.35rem 0 1rem; }
+    .audio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    .audio-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .play-btn {
+      background: var(--green);
+      color: #0d1117;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .play-btn:hover { opacity: 0.9; }
+    audio { max-width: 100%; height: 38px; }
+    h1 { font-size: 1.85rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #1f242c; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .gifs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .status { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="header-note">阿杰·库马尔·达什与吉特哈布代码助手合作开发了此设计，仍需进一步研究。</p>
+    <p class="name">AJAY DASH</p>
+    <div class="emojis">🎸 ✈️ ❤️ 😴 😴</div>
+    <img src="docs/figures/china_flag_waving.gif" alt="Flag of China" width="120" />
+
+    <div class="audio-card">
+      <div class="audio-meta">
+        <button id="toggleBtn" class="play-btn" type="button">▶ Play Sound</button>
+        <div>
+          <div><strong>Now Playing:</strong> nov bad 4.mp3</div>
+          <div id="audioStatus" class="status">Click Play (or anywhere) if browser pauses autoplay.</div>
+        </div>
+      </div>
+      <audio id="bgAudio" controls autoplay loop preload="auto">
+        <source src="docs/audio/nov_bad_4.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <h1>SQL Server LocalDB &amp; T-SQL Tutorial — Beginner Exercises</h1>
+    <p>
+      Beginner-friendly T-SQL practice series on <strong>SQL Server 2025 LocalDB</strong>
+      (<code>(localdb)\MSSQLLocalDB</code>) with step-by-step <code>.sql</code> scripts and
+      a CLI runner (<code>run_sql.cmd</code> / <code>run_sql.ps1</code>).
+      <a href="https://github.com/cheajguevara/SQL_Tutorial">View Repository on GitHub →</a>
+    </p>
+
+    <h2>Exercises</h2>
+    <table>
+      <thead>
+        <tr><th>Script</th><th>Topic</th><th>CLI Command</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="01_create_database.sql">01_create_database.sql</a></td><td>Create &amp; select <code>PracticeDB</code></td><td><code>.\run_sql.cmd .\01_create_database.sql</code></td></tr>
+        <tr><td><a href="02_create_tables.sql">02_create_tables.sql</a></td><td>Create <code>dbo.Employees</code> table</td><td><code>.\run_sql.cmd .\02_create_tables.sql</code></td></tr>
+        <tr><td><a href="03_insert_data.sql">03_insert_data.sql</a></td><td>Insert sample rows</td><td><code>.\run_sql.cmd .\03_insert_data.sql</code></td></tr>
+        <tr><td><a href="04_select_and_filter.sql">04_select_and_filter.sql</a></td><td>Query, filter &amp; sort data</td><td><code>.\run_sql.cmd .\04_select_and_filter.sql</code></td></tr>
+        <tr><td><a href="05_update_and_delete.sql">05_update_and_delete.sql</a></td><td>Safe <code>UPDATE</code> &amp; <code>DELETE</code></td><td><code>.\run_sql.cmd .\05_update_and_delete.sql</code></td></tr>
+        <tr><td><a href="06_aggregates_and_group_by.sql">06_aggregates_and_group_by.sql</a></td><td>Aggregates &amp; <code>GROUP BY</code></td><td><code>.\run_sql.cmd .\06_aggregates_and_group_by.sql</code></td></tr>
+        <tr><td><a href="07_relationships_and_joins.sql">07_relationships_and_joins.sql</a></td><td><code>FOREIGN KEY</code> &amp; <code>INNER JOIN</code></td><td><code>.\run_sql.cmd .\07_relationships_and_joins.sql</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="gifs">
+      <img src="docs/figures/guns_and_roses.gif" alt="Guns N' Roses" width="240" />
+      <img src="docs/figures/china_flag_download_now.gif" alt="Git Download Now" width="320" />
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bgAudio");
+    const btn = document.getElementById("toggleBtn");
+    const statusEl = document.getElementById("audioStatus");
+
+    function syncUI() {
+      if (audio.paused) {
+        btn.textContent = "▶ Play Sound";
+        statusEl.textContent = "Paused — click Play to listen.";
+      } else {
+        btn.textContent = "⏸ Pause Sound";
+        statusEl.textContent = "Playing live audio.";
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      if (audio.paused) {
+        await audio.play();
+      } else {
+        audio.pause();
+      }
+      syncUI();
+    });
+
+    audio.addEventListener("play", syncUI);
+    audio.addEventListener("pause", syncUI);
+
+    // Try autoplay on load; if blocked by browser policy, start on first user interaction
+    audio.play().then(syncUI).catch(() => {
+      const unlock = () => {
+        audio.play().then(syncUI).catch(() => {});
+        document.removeEventListener("click", unlock);
+        document.removeEventListener("keydown", unlock);
+      };
+      document.addEventListener("click", unlock, { once: true });
+      document.addEventListener("keydown", unlock, { once: true });
+    });
+  </script>
+</body>
+</html>

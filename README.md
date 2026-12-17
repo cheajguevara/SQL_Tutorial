@@ -11,6 +11,7 @@ AJAY DASH
 [![SSMS](https://img.shields.io/badge/Client-SSMS%2022-blue.svg)](How_to.txt)
 [![sqlcmd](https://img.shields.io/badge/CLI-go--sqlcmd%201.10%2B-orange.svg)](run_sql.cmd)
 [![PowerShell](https://img.shields.io/badge/Runner-PowerShell%20%2F%20CMD-teal.svg)](run_sql.ps1)
+[![Live Audio Page](https://img.shields.io/badge/Live%20Page-With%20Sound%20%F0%9F%94%8A-brightgreen.svg)](https://cheajguevara.github.io/SQL_Tutorial/)
 
 This repository provides a clean, beginner-friendly **T-SQL Practice Series** on **SQL Server 2025 LocalDB (`(localdb)\MSSQLLocalDB`)** with step-by-step `.sql` exercises and a zero-friction CLI runner (`run_sql.cmd` / `run_sql.ps1`) so you can practice from PowerShell, Command Prompt, or **SSMS 22**.
 
