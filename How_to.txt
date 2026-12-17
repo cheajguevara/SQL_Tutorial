@@ -77,11 +77,24 @@ Context for the next AI/session opened in F:\ARM_EXP\SQL_Tutorial:
   (saving .sql practice scripts here in F:\ARM_EXP\SQL_Tutorial).
 
 Suggested Exercise Plan for Today:
-  Exercise 1: Create & select a practice database (CREATE DATABASE, USE)
+  ✅ Exercise 1: Create & select a practice database (CREATE DATABASE, USE) [Done]
+      Run: .\run_sql.cmd .\01_create_database.sql
+
   Exercise 2: Create tables with data types & constraints (PRIMARY KEY, IDENTITY, NOT NULL)
+      Run: .\run_sql.cmd .\02_create_tables.sql
+
   Exercise 3: Insert sample rows (INSERT INTO)
+      Run: .\run_sql.cmd .\03_insert_data.sql
+
   Exercise 4: Query & filter data (SELECT, WHERE, ORDER BY, TOP, LIKE)
+      Run: .\run_sql.cmd .\04_select_and_filter.sql
+
   Exercise 5: Update & delete rows safely (UPDATE, DELETE with WHERE)
+      Run: .\run_sql.cmd .\05_update_and_delete.sql
+
   Exercise 6: Aggregate functions (COUNT, SUM, AVG, GROUP BY)
+      Run: .\run_sql.cmd .\06_aggregates_and_group_by.sql
+
   Exercise 7: Basic table relationships (FOREIGN KEY + INNER JOIN)
+      Run: .\run_sql.cmd .\07_relationships_and_joins.sql
 ================================================================================
