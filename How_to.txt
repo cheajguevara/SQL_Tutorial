@@ -1,0 +1,87 @@
+================================================================================
+SQL SERVER LOCALDB + SSMS: INSTALL, ACTIVATE & GETTING STARTED GUIDE
+================================================================================
+
+1. WHAT IS INSTALLED ON THIS PC
+------------------------------
+- Database Engine : SQL Server LocalDB (instance: MSSQLLocalDB, SQL Server 2025 / 17.0.4025)
+- Client Tool     : SQL Server Management Studio 22 (SSMS 22)
+- Connection      : (localdb)\MSSQLLocalDB  (Windows Authentication)
+
+
+2. HOW TO INSTALL SSMS (ALREADY DONE ON THIS PC)
+------------------------------------------------
+If setting up on another Windows PC via winget (PowerShell / Command Prompt):
+
+  winget install --id Microsoft.SQLServerManagementStudio.22 -e
+
+(To check available LocalDB instances or install/verify LocalDB):
+  sqllocaldb info
+
+
+3. HOW TO ACTIVATE / START SQL SERVER LOCALDB
+---------------------------------------------
+LocalDB runs on demand rather than as a permanent Windows background service.
+Usually SSMS wakes it up automatically when you connect. If needed, run in PowerShell:
+
+  sqllocaldb start MSSQLLocalDB
+
+Useful LocalDB commands:
+  sqllocaldb info MSSQLLocalDB   # Check status (Running / Stopped)
+  sqllocaldb stop MSSQLLocalDB    # Stop the instance when done
+
+
+4. HOW TO CONNECT IN SSMS & VERIFY
+----------------------------------
+1. Open "SQL Server Management Studio" from the Start Menu.
+2. In the "Connect to Server" dialog:
+   - Server type    : Database Engine
+   - Server name    : (localdb)\MSSQLLocalDB
+   - Authentication : Windows Authentication
+3. Click "Connect".
+4. Click "New Query" and run:
+
+   SELECT @@VERSION;
+
+   Expected result: Microsoft SQL Server 2025 ... (Query executed successfully).
+
+
+5. HOW TO RUN VIA CLI (POWERSHELL / COMMAND PROMPT) WITHOUT SSMS
+-----------------------------------------------------------------
+1. Install Microsoft.Sqlcmd (one-time setup):
+     winget install --id Microsoft.Sqlcmd -e
+
+2. Use the helper script in this folder (run_sql.cmd / run_sql.ps1), which
+   automatically starts MSSQLLocalDB, finds its active named pipe, and runs sqlcmd
+   (run_sql.cmd works in both PowerShell and Command Prompt without ExecutionPolicy issues):
+
+   - Run a .sql file:
+       .\run_sql.cmd .\01_create_database.sql
+
+   - Run a quick inline query:
+       .\run_sql.cmd -Query "SELECT @@VERSION"
+
+   - Open an interactive SQL prompt (type EXIT to quit):
+       .\run_sql.cmd
+
+   (Note: go-sqlcmd v1.10+ can fail on -S "(localdb)\MSSQLLocalDB" directly,
+    so run_sql.ps1 resolves the LocalDB named pipe automatically.)
+
+
+================================================================================
+PLAN FOR NEXT SESSION (TODAY'S BASIC SQL EXERCISES)
+================================================================================
+Context for the next AI/session opened in F:\ARM_EXP\SQL_Tutorial:
+- Environment is verified and working on (localdb)\MSSQLLocalDB with SSMS 22.
+- Goal: Walk through beginner/basic SQL exercises step by step in this folder
+  (saving .sql practice scripts here in F:\ARM_EXP\SQL_Tutorial).
+
+Suggested Exercise Plan for Today:
+  Exercise 1: Create & select a practice database (CREATE DATABASE, USE)
+  Exercise 2: Create tables with data types & constraints (PRIMARY KEY, IDENTITY, NOT NULL)
+  Exercise 3: Insert sample rows (INSERT INTO)
+  Exercise 4: Query & filter data (SELECT, WHERE, ORDER BY, TOP, LIKE)
+  Exercise 5: Update & delete rows safely (UPDATE, DELETE with WHERE)
+  Exercise 6: Aggregate functions (COUNT, SUM, AVG, GROUP BY)
+  Exercise 7: Basic table relationships (FOREIGN KEY + INNER JOIN)
+================================================================================
